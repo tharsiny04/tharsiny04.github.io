@@ -140,6 +140,25 @@
       font-size: 17px;
     }
 
+    .education-box {
+      text-align: center;
+    }
+
+    .education-box .degree {
+      margin-bottom: 4px;
+      color: #222;
+    }
+
+    .education-box .detail {
+      margin-bottom: 22px;
+      color: #666;
+      font-size: 16px;
+    }
+
+    .education-box .detail:last-child {
+      margin-bottom: 0;
+    }
+
     .skills-section,
     .projects-section {
       background: #fbf5ff;
@@ -167,6 +186,21 @@
 
     .skill-box:hover {
       transform: translateY(-4px);
+      color: #a64ac9;
+    }
+
+    .learning-title {
+      text-align: center;
+      margin: 35px 0 15px;
+      color: #666;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .skill-box.learning {
+      background: transparent;
+      border: 2px dashed #a64ac9;
+      box-shadow: none;
       color: #a64ac9;
     }
 
@@ -269,6 +303,7 @@
       <h2 class="logo">Tharsiny</h2>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#internship">Internship</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -281,7 +316,7 @@
   <section class="hero">
     <div class="hero-content">
       <h1>Hello, I'm <span>Tharsiny</span></h1>
-      <p>BSc IT Graduate | Aspiring Web Developer | Internship Seeker</p>
+      <p>MCA Student | BSc IT Graduate | Aspiring Web Developer</p>
       <button id="aboutBtn">About Me</button>
     </div>
   </section>
@@ -290,11 +325,12 @@
     <h2>About Me</h2>
     <div class="card">
       <p>
-        Hello, my name is Tharsiny, and I have completed my BSc in Information
-        Technology at Women’s Christian College.
+        Hello, my name is Tharsiny. I completed my BSc in Information
+        Technology at Women’s Christian College and I am now pursuing my
+        MCA (Master of Computer Applications) at D.G. Vaishnav College, Chennai.
       </p>
       <p>
-        I have a good foundation in HTML, CSS, and basic JavaScript, built
+        I have a good foundation in HTML, CSS, and JavaScript, built
         through coursework and hands-on practice, including hosting a website on GitHub.
       </p>
       <p>
@@ -305,9 +341,21 @@
         I also worked on a small AI Tutor Bot project using Python and Flask as part of my coursework.
       </p>
       <p>
-        I’m currently seeking an internship opportunity where I can continue learning,
-        contribute meaningfully, and grow my web development skills in a professional environment.
+        I’m building on this foundation through my MCA and am open to internship
+        opportunities where I can keep learning, contribute meaningfully, and
+        grow my web development skills in a professional environment.
       </p>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="card education-box">
+      <p class="degree"><strong>Master of Computer Applications (MCA) – Pursuing</strong></p>
+      <p class="detail">D.G. Vaishnav College, Chennai</p>
+
+      <p class="degree"><strong>BSc Information Technology</strong></p>
+      <p class="detail">Women’s Christian College, Chennai</p>
     </div>
   </section>
 
@@ -320,6 +368,13 @@
       <div class="skill-box">Python</div>
       <div class="skill-box">Flask</div>
       <div class="skill-box">GitHub</div>
+    </div>
+
+    <!-- Edit this row: list only what you are actually studying in your MCA -->
+    <p class="learning-title">Currently Learning (MCA)</p>
+    <div class="skills-container">
+      <div class="skill-box learning">cybersecurity</div>
+      <div class="skill-box learning">java</div>
     </div>
   </section>
 
@@ -350,16 +405,15 @@
         <p>
           Worked on a small college project using Python and Flask with AI tutor bot features.
         </p>
-      </div>
-    </div>
+      </div> 
   </section>
 
   <section id="contact">
     <h2>Contact</h2>
     <div class="card contact-box">
       <p><strong>Name:</strong> Tharsiny</p>
-      <p><strong>Email:</strong> yourmail@example.com</p>
-      <p><strong>College:</strong> Women’s Christian College</p>
+      <p><strong>Email:</strong> tharsiny0406@gmail.com</p>
+      <p><strong>Currently Studying:</strong> MCA, D.G. Vaishnav College</p>
       <p><strong>Looking For:</strong> Internship / Web Development Internship</p>
       <button id="contactBtn">Say Hello</button>
       <p id="message"></p>
@@ -370,6 +424,27 @@
     <p>© 2026 Tharsiny | Portfolio</p>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- If your existing script.js already does these, replace this block with: <script src="script.js"></script> -->
+  <script>
+    document.getElementById("menu-btn").addEventListener("click", function () {
+      document.querySelector(".nav-links").classList.toggle("show");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        document.querySelector(".nav-links").classList.remove("show");
+      });
+    });
+
+    document.getElementById("aboutBtn").addEventListener("click", function () {
+      document.getElementById("about").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("contactBtn").addEventListener("click", function () {
+      document.getElementById("message").textContent =
+        "Thank you for visiting! Feel free to email me.";
+    });
+  </script>
+
 </body>
 </html>
